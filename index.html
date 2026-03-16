@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>簡易倒數計時器</title>
+</head>
+<body>
+    <h2>⏳ 倒數計時器</h2>
+    <input type="number" id="seconds" placeholder="輸入秒數" min="1">
+    <button onclick="startTimer()">開始</button>
+    <h1 id="display">0</h1>
+
+    <script>
+        let timer;
+        function startTimer() {
+            let sec = document.getElementById('seconds').value;
+            if (sec === '' || sec <= 0) return;
+            
+            if (timer) clearInterval(timer);
+            
+            document.getElementById('display').innerHTML = sec;
+            
+            timer = setInterval(function() {
+                sec--;
+                document.getElementById('display').innerHTML = sec;
+                
+                if (sec <= 0) {
+                    clearInterval(timer);
+                    alert('時間到！');
+                }
+            }, 1000);
+        }
+    </script>
+    <p><i>pollinations.ai 開發積分範例</i></p>
+</body>
+</html>
